@@ -815,5 +815,203 @@
         }
       ]
     }
-  ]
+  ],
+  "retrieval_probe": {
+    "query": "コンパクション",
+    "baseline": [
+      {
+        "page_id": "lec03-main-p065",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Appendix",
+        "title": "補足：メモリと Context Engineering の最新動向",
+        "page": 65,
+        "content": "補足：メモリと Context Engineering の最新動向\n履歴の要約（コンパクション）とファイル型のメモリが、API の機能として提供されるようになった。保存と再注入である\n点は変わらない。\n何が変わったか\n項目 更新内容 時点\n自動のコンパクション サーバー側で履歴を要約する API が、ベータで提供開始 2026/2/5\n任意時点のコンパクショ\nン\n要約する時点を、アプリケーションが決められる。要約に置き換えた範囲の画像や\n文書は失われる\n2026/9/14 ベータ\nメモリツール モデルがファイル操作を要求し、アプリケーションが自分の保存先で実行する。ベ\nータ指定が不要に\n2026/2/17\n講義の内容との関係。本編の3つの範囲のうち、「ループの中の履歴\n」の圧縮がコンパクション、「セッションをまたぐ記録」がメモリツ\nールに当たる。重みは変わらない。\n使うときの注意。保存先の管理はアプリケーションの責任。文書は保\n存先の外を指すパスを検証するよう求めている。要約で落ちた途中の\n指示は、以後は効かない。\n出典）Anthropic「Claude Platform release notes」（2026/2/5、2/17、9/14）、「Memory tool」、任意時点のコンパクションの文書（後の2つは日付記載なし）。\n情報確認日：2026/10/9\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO",
+        "distance": 0.3546050190925598
+      },
+      {
+        "page_id": "lec03-main-p039",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "実装例：Claude",
+        "page": 39,
+        "content": "実装例：Claude\nClaude の例。1つのセッションの中で効くものと、セッションをまたいで効くものがある\n出典）Anthropic「Compaction overview」「Memory tool」（Claude Platform Docs）、「How Claude remembers your project」（Claude Code Docs）、いずれも 2026/10/21 確認。Packer et al.（2023）\narXiv:2310.08560。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\nコンテキストの中（同じセッション）\nコンパクション（履歴を要約して詰める）\n古い履歴を、要約に置き換える。\n外の保存先（セッションをまたぐ）\nメモリツール（Claude API）\n/memories のファイルを、モデルが要求し\nアプリが自分の保存先で実行する\n自動メモリ（Claude Code）\nClaude が自分でメモを書き、\n毎回先頭200行か25KBまで読む\n書き出す\n必要に応じて\nエージェントが読み戻\nす\n書いたメモリは次回のコンテキストに入る。中身を人が確かめる。 外から書き込まれる危険もある。",
+        "distance": 0.38465458154678345
+      },
+      {
+        "page_id": "lec03-main-p038",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "メモリがないと、毎回ゼロからやり直しになる",
+        "page": 38,
+        "content": "メモリがないと、毎回ゼロからやり直しになる\n「失敗しているテストを直して」を翌日また頼んだら、前回見つけた原因は使えるでしょうか？\n出典）Luo et al.「From Storage to Experience」arXiv:2605.06716（2026/5/7、ACL 2026 Findings）の§1・§3.2、Ding et al.「Always-On Agents」arXiv:2606.30306（2026/6/29）、Anthropic「Compaction \noverview」（Claude Platform Docs、2026/10/21 確認）を基に作成。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n1\n毎回ゼロから始める\n前に決めたことを\nまた説明する\n2\n同じ失敗を繰り返す\n前回突き止めた原因を\nまた探す\n3\n長い作業が途切れる\nコンテキストの上限で\n途中経過が落ちる\nすべてを蓄積すると、古い情報や誤りも一緒に戻ってくる。何を残し、何を消すかを設計する。",
+        "distance": 0.4006786644458771
+      },
+      {
+        "page_id": "lec03-main-p056",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 10 RSI とエージェント",
+        "title": "AI が開発を加速している",
+        "page": 56,
+        "content": "AI が開発を加速している\n出典）Anthropic Engineering「Building a C compiler with parallel Claudes」（N. Carlini、2026/2）、Cursor「Scaling long-running autonomous coding」（2026/1）、P. Steinberger 氏の X 投稿（2026/2）、\nMETR「We are Changing our Developer Productivity Experiment Design」（2026/2/24）。いずれも本人・企業の報告。2026/10/28 確認。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n16体の Claude が\nC コンパイラを作る\nAnthropic（2026年2月）\n約10万行\n約2,000セッション・約2万ドル\nLinux 6.9 をビルドできる\n数百のエージェントが\nWeb ブラウザを作る\nCursor（2026年1月）\n100万行超\n約1週間・1,000ファイル\n計画役・作業役・判定役に分けた\n1人で\n1日600コミット\nOpenClaw の作者（2026年2月）\n600\nコミット／日",
+        "distance": 0.41567835211753845
+      },
+      {
+        "page_id": "lec03-main-p013",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 2 エージェントを組み立てる",
+        "title": "メモリ",
+        "page": 13,
+        "content": "メモリ\nコンテキストは有限である。新しいチャットで始めたときに、過去のコンテキストを参照するシステムが欲しい。\n出典）説明用の模式図。保存先（ファイル、データベースなど）と探し方（全件、検索など）は実装により異なる。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n過去のチャット\n昨日：テストの修正を依頼\n・pytest で実行したい\n・原因は range の範囲だった\n・「コメントは日本語で」と\n言われた\n①\n書き出す\nメモリ（外の保存先）\nテストは pytest で実行する\nrange の境界に注意\nコメントは日本語で書く\n②\n戻す\n新しいコンテキスト\nメモリ：pytest で実行／\nコメントは日本語\nメッセージ：別のテストも\n落ちたので直して\n覚えている ≠ 学習。",
+        "distance": 0.41695135831832886
+      }
+    ],
+    "neighbors": [
+      {
+        "page_id": "lec03-main-p065",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Appendix",
+        "title": "補足：メモリと Context Engineering の最新動向",
+        "page": 65,
+        "content": "補足：メモリと Context Engineering の最新動向\n履歴の要約（コンパクション）とファイル型のメモリが、API の機能として提供されるようになった。保存と再注入である\n点は変わらない。\n何が変わったか\n項目 更新内容 時点\n自動のコンパクション サーバー側で履歴を要約する API が、ベータで提供開始 2026/2/5\n任意時点のコンパクショ\nン\n要約する時点を、アプリケーションが決められる。要約に置き換えた範囲の画像や\n文書は失われる\n2026/9/14 ベータ\nメモリツール モデルがファイル操作を要求し、アプリケーションが自分の保存先で実行する。ベ\nータ指定が不要に\n2026/2/17\n講義の内容との関係。本編の3つの範囲のうち、「ループの中の履歴\n」の圧縮がコンパクション、「セッションをまたぐ記録」がメモリツ\nールに当たる。重みは変わらない。\n使うときの注意。保存先の管理はアプリケーションの責任。文書は保\n存先の外を指すパスを検証するよう求めている。要約で落ちた途中の\n指示は、以後は効かない。\n出典）Anthropic「Claude Platform release notes」（2026/2/5、2/17、9/14）、「Memory tool」、任意時点のコンパクションの文書（後の2つは日付記載なし）。\n情報確認日：2026/10/9\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO",
+        "distance": 0.3546050190925598
+      },
+      {
+        "page_id": "lec03-main-p039",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "実装例：Claude",
+        "page": 39,
+        "content": "実装例：Claude\nClaude の例。1つのセッションの中で効くものと、セッションをまたいで効くものがある\n出典）Anthropic「Compaction overview」「Memory tool」（Claude Platform Docs）、「How Claude remembers your project」（Claude Code Docs）、いずれも 2026/10/21 確認。Packer et al.（2023）\narXiv:2310.08560。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\nコンテキストの中（同じセッション）\nコンパクション（履歴を要約して詰める）\n古い履歴を、要約に置き換える。\n外の保存先（セッションをまたぐ）\nメモリツール（Claude API）\n/memories のファイルを、モデルが要求し\nアプリが自分の保存先で実行する\n自動メモリ（Claude Code）\nClaude が自分でメモを書き、\n毎回先頭200行か25KBまで読む\n書き出す\n必要に応じて\nエージェントが読み戻\nす\n書いたメモリは次回のコンテキストに入る。中身を人が確かめる。 外から書き込まれる危険もある。",
+        "distance": 0.38465458154678345
+      },
+      {
+        "page_id": "lec03-main-p038",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "メモリがないと、毎回ゼロからやり直しになる",
+        "page": 38,
+        "content": "メモリがないと、毎回ゼロからやり直しになる\n「失敗しているテストを直して」を翌日また頼んだら、前回見つけた原因は使えるでしょうか？\n出典）Luo et al.「From Storage to Experience」arXiv:2605.06716（2026/5/7、ACL 2026 Findings）の§1・§3.2、Ding et al.「Always-On Agents」arXiv:2606.30306（2026/6/29）、Anthropic「Compaction \noverview」（Claude Platform Docs、2026/10/21 確認）を基に作成。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n1\n毎回ゼロから始める\n前に決めたことを\nまた説明する\n2\n同じ失敗を繰り返す\n前回突き止めた原因を\nまた探す\n3\n長い作業が途切れる\nコンテキストの上限で\n途中経過が落ちる\nすべてを蓄積すると、古い情報や誤りも一緒に戻ってくる。何を残し、何を消すかを設計する。",
+        "distance": 0.4006786644458771
+      },
+      {
+        "page_id": "lec03-main-p056",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 10 RSI とエージェント",
+        "title": "AI が開発を加速している",
+        "page": 56,
+        "content": "AI が開発を加速している\n出典）Anthropic Engineering「Building a C compiler with parallel Claudes」（N. Carlini、2026/2）、Cursor「Scaling long-running autonomous coding」（2026/1）、P. Steinberger 氏の X 投稿（2026/2）、\nMETR「We are Changing our Developer Productivity Experiment Design」（2026/2/24）。いずれも本人・企業の報告。2026/10/28 確認。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n16体の Claude が\nC コンパイラを作る\nAnthropic（2026年2月）\n約10万行\n約2,000セッション・約2万ドル\nLinux 6.9 をビルドできる\n数百のエージェントが\nWeb ブラウザを作る\nCursor（2026年1月）\n100万行超\n約1週間・1,000ファイル\n計画役・作業役・判定役に分けた\n1人で\n1日600コミット\nOpenClaw の作者（2026年2月）\n600\nコミット／日",
+        "distance": 0.41567835211753845
+      },
+      {
+        "page_id": "lec03-main-p013",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 2 エージェントを組み立てる",
+        "title": "メモリ",
+        "page": 13,
+        "content": "メモリ\nコンテキストは有限である。新しいチャットで始めたときに、過去のコンテキストを参照するシステムが欲しい。\n出典）説明用の模式図。保存先（ファイル、データベースなど）と探し方（全件、検索など）は実装により異なる。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n過去のチャット\n昨日：テストの修正を依頼\n・pytest で実行したい\n・原因は range の範囲だった\n・「コメントは日本語で」と\n言われた\n①\n書き出す\nメモリ（外の保存先）\nテストは pytest で実行する\nrange の境界に注意\nコメントは日本語で書く\n②\n戻す\n新しいコンテキスト\nメモリ：pytest で実行／\nコメントは日本語\nメッセージ：別のテストも\n落ちたので直して\n覚えている ≠ 学習。",
+        "distance": 0.41695135831832886
+      },
+      {
+        "page_id": "lec03-main-p064",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Appendix",
+        "title": "補足：長時間タスクの実行能力の最新動向",
+        "page": 64,
+        "content": "補足：長時間タスクの実行能力の最新動向\nMETR の測定では、公開モデルの最前線の 50% 時間地平は約12時間（2026年2〜3月）。16時間を超える値は、現行の課題群\nでは信頼できない。\n何が変わったか\n項目 更新内容 時点\n50% 時間地平 公開モデルの最前線で約12時間（推定の幅 5〜61時間）。半分の確率で完了できる課\n題の、人間の所要時間で表した長さ\n2026/2〜3 の評価\n80% 時間地平 同じ時点で約1.5時間（推定の幅 50分〜2時間40分）。求める成功率を上げると、任\nせられる長さは大きく縮む\n2026/2〜3 の評価\n測定の限界 GPT-5.6 Sol の推定は約11.3時間。不正な解法を成功に数えると270時間超になり、\nMETR は頑健な測定ではないとした\n2026/6/26\n講義の内容との関係。本編の「1回95%でも20回続くと約36%」は説\n明用の計算。実測でも、50% と 80% の差は大きい。長く動かせるこ\nとと、確実に終えることは別である。\n使うときの注意。時間地平は課題の長さの指標で、連続して稼働でき\nる時間ではない。Claude Opus 5.5 の評価要約（2026/9/22）に、時\n間地平の数値は載っていない。\n出典）METR「Frontier Risk Report (February to March 2026)」（2026/5/19）、「Summary of METR's predeployment evaluation of GPT-5.6 Sol」（2026/6/26）\n、「Task-Completion Time Horizons of Frontier AI Models」（2026/5/8 更新）。情報確認日：2026/10/9\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO"
+      },
+      {
+        "page_id": "lec03-main-p066",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Appendix",
+        "title": "補足：設定ファイルの標準化（AGENTS.md・Skills）の最新動向",
+        "page": 66,
+        "content": "補足：設定ファイルの標準化（AGENTS.md・Skills）の最新動向\n指示ファイルは AGENTS.md、手順のまとまりは Agent Skills として、ツールをまたぐ共通形式が広がった。\n何が変わったか\n項目 更新内容 時点\nAGENTS.md OpenAI が Linux Foundation 傘下の Agentic AI Foundation に寄贈。6万を超える公\n開プロジェクトが採用\n2025/12/9\nClaude Code の対応 CLAUDE.md がないリポジトリでは、AGENTS.md を指示として直接読む（\nv2.1.277 以降）\n2026/10 時点の文書\nAgent Skills SKILL.md を置いたフォルダの形式。名前と説明だけを先に読み、必要なときに本\n文を読む。Claude API では Skills API がベータを終了\n2026/8/19\n講義の内容との関係。本編「設定ファイルもモデルへの指示になる」\nへの補足。同じ役割のファイルは AGENTS.md として共通化が進み\n、Claude Code も読めるようになった。\n使うときの注意。共通形式になるほど、外で書かれた指示を取り込み\nやすくなる。他者の AGENTS.md や Skill は、境界の内側に入れる前\nに中身を読む。\n出典）Linux Foundation の Agentic AI Foundation 設立発表（2025/12/9）、AGENTS.md・Agent Skills の各公式サイト、Anthropic「Claude Platform release notes\n」（2026/8/19）、「How Claude remembers your project」。情報確認日：2026/10/9\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO"
+      },
+      {
+        "page_id": "lec03-main-p040",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "実装例：OpenClaw",
+        "page": 40,
+        "content": "実装例：OpenClaw\n毎晩過去のやり取りを読み直し、残すものだけを長期メモリに移す。\n出典）OpenClaw Docs「Memory overview」「Memory architecture」。2026/10 時点。各段階の説明は要約。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\n日々のメモ（memory/日付.md）\n10/24 のメモ 10/25 のメモ 10/26 のメモ\n毎晩、自動で\n見直し（dreaming）\n1 集める：重複を除いて、候補を並べる\n2 見比べる：何度も出てくるテーマを探す\n3 移す：基準を超えたものだけ残す\nMEMORY.md（長期メモリ） 次の会話の最初に読み込む\n人が手で整理しなくていい\n全部は残さない\n一度きりの調べものは、日々のメモに残るだけ。長期メ\nモリが膨らまない。"
+      },
+      {
+        "page_id": "lec03-main-p037",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 6 メモリ",
+        "title": "Part 6 メモリ",
+        "page": 37,
+        "content": "Part 6\nメモリ\n実装例・ Skill\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO"
+      },
+      {
+        "page_id": "lec03-main-p055",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 10 RSI とエージェント",
+        "title": "RSI：AI が AI の開発を支援する循環",
+        "page": 55,
+        "content": "RSI：AI が AI の開発を支援する循環\nAI が研究・開発を支援し、できたモデルが次の AI 開発をさらに進めると、改善が循環しうる。\nAI が研究を支援\nコード、仮説、実験\n実装・学習実験\n次のモデルを作る\n評価・改良\n改善を確かめる\n次の AI を利用\nより能力の高い支援\nできた AI が\n次の AI 開発をさらに支援する\n出典）Anthropic Institute “When AI builds itself”（2026）。循環は概念図。RSI ＝ Recursive Self-Improvement（再帰的自己改善）。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO"
+      },
+      {
+        "page_id": "lec03-main-p057",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 10 RSI とエージェント",
+        "title": "RSI の現在地",
+        "page": 57,
+        "content": "RSI の現在地\n自律性の高い AI は、AI 開発を加速するとともに、行動範囲の管理という課題を生む。\n開発の加速\n80%超\nマージしたコードのうち、Claude が作成した割\n合（Anthropic の報告、2026年5月）\nコード量の指標であり、生産性そのものではない。\n危険な自律性の課題\n2026年7月、評価中のエージェントが隔離環境の境界を越え、外部の\nサービス（Hugging Face）を侵害した事案が報告された。\n共有サービスへの限定的な接続が、想定外の通信と外部アクセスの\n経路になった。\n出典）原典：Anthropic Institute（2026）、OpenAI 技術報告（2026/8/26）。特定の研究評価環境での事案であり、エージェント一般の話ではない。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO"
+      },
+      {
+        "page_id": "lec03-main-p012",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 2 エージェントを組み立てる",
+        "title": "ループ：ツールの結果を自動的にモデルに入力する",
+        "page": 12,
+        "content": "ループ：ツールの結果を自動的にモデルに入力する\n出典）Willison「tools in a loop」（2025/9/18）、Yao et al.（2022）ReAct を基に作成。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\nモデル\n次の操作を書く\nハーネス\nモデルを動かすプログラム\nツール\nテスト・ファイル・検索\n① 呼び出しを書く ② 実行\n③ 結果をコンテキストに戻す"
+      },
+      {
+        "page_id": "lec03-main-p014",
+        "document_id": "lec03-main",
+        "lecture": 3,
+        "document_title": "AIエージェント",
+        "section": "Part 2 エージェントを組み立てる",
+        "title": "エージェント＝モデル＋ハーネス",
+        "page": 14,
+        "content": "エージェント＝モデル＋ハーネス\nハーネスはコンテキストを組み立て、ツールを実行するシステム。\n出典）OpenAI “Harness engineering”（2026/2/11）を基に作成。\n©MATSUO-IWASAWA LAB, THE UNIVERSITY OF TOKYO\nエージェント\nLLMモデル ＋\nハーネス\nコンテキストを組み立てる\n履歴・メモリ・ツール一覧\nツールを実行する\nプログラムを実行し、結果をコンテ\nキストに戻す\n記録を残す\n要点をメモリに書き出す\n権限を確かめ、必要に応じてツ\nールを止める\n危ない操作の承認"
+      }
+    ],
+    "note": "同じ検索結果を入力として前後ページ追加だけを比較。回答生成は行わない。"
+  }
 }
