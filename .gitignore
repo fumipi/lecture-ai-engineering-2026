@@ -15,3 +15,6 @@ learning_log/
 
 # 第5回: 資料から再生成する検索DB
 .cache/rag/
+
+# 回別学習用アプリの評価結果
+.cache/lesson_versions/
