@@ -13,7 +13,7 @@ from time import perf_counter
 
 from pydantic_ai.messages import ToolCallPart, ToolReturnPart
 
-from app import tools
+from app import retrieval, tools
 from app.agent import agent, build_model, print_trace
 from app.config import MODEL, RAG_DOCUMENT_IDS, RAG_TOP_K
 
@@ -74,6 +74,16 @@ def main() -> None:
                 args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     finally:
         tools.RAG_INCLUDE_NEIGHBORS = original_setting
+    # 検索語をモデルに任せた比較だけでなく、入口を固定して取得処理自体も比べる。
+    query = "コンパクション"
+    baseline = retrieval.search(query)
+    report["retrieval_probe"] = {
+        "query": query,
+        "baseline": baseline,
+        "neighbors": retrieval.expand_neighbors(baseline, retrieval.load_pages()),
+        "note": "同じ検索結果を入力として前後ページ追加だけを比較。回答生成は行わない。",
+    }
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n比較結果: {args.output}")
 
 
