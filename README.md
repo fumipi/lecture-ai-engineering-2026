@@ -7,9 +7,16 @@ AIエンジニアリング実践講座（AIE2026）の演習と宿題で使う�
 
 **[アプリの成長一覧と読み方（app/README.md）](app/README.md)** から始めてください。
 `app/lec01/`〜`app/lec06/` に、その回の機能を分けて読める学習用完成版を置いています。
-第3回の用語集エージェントと第5回の資料検索エージェントを、別々に開いて実行できます。
-第2回のLoRA学習と第4回の評価が、アプリとどう関わるかもまとめています。
-教材に書かれた従来のコマンドは、そのまま利用できます。
+各回の内容と入口は、次の一覧から選べます。教材に書かれた従来のコマンドも、そのまま利用できます。
+
+| 回 | 学ぶこと | コードと実行方法 | 演習・宿題 | 解答・結果 |
+|---|---|---|---|---|
+| 第1回 | LLMとの会話 | [第1回のアプリ](app/lec01/README.md) | [課題](lectures/01/problem.md) | [解答](lectures/01/answer.md) |
+| 第2回 | LoRAによる追加学習 | [第2回の案内](app/lec02/README.md) | [課題](lectures/02/problem.md) | [解答](lectures/02/answer.md) |
+| 第3回 | 用語集・ツールを使うエージェント | [第3回のアプリ](app/lec03/README.md) | [課題](lectures/03/problem.md) | [解答](lectures/03/answer.md) |
+| 第4回 | 回答品質の評価 | [第4回のアプリ](app/lec04/README.md) | [課題](lectures/04/problem.md) | [解答](lectures/04/answer.md) |
+| 第5回 | 講義資料の検索・RAG | [第5回のアプリ](app/lec05/README.md) | [課題](lectures/05/problem.md) | [解答](lectures/05/answer.md) |
+| 第6回 | MCP・外部ツールへの接続 | [第6回のアプリ](app/lec06/README.md) | [課題](lectures/06/problem.md) | [解答](lectures/06/answer.md) |
 
 ## 想定する環境
 
@@ -39,28 +46,6 @@ uv run python -m app.ask "LoRAとは何ですか？"
 ```
 
 詳しい手順は [lectures/01/problem.md](lectures/01/problem.md) を見てください。
-
-## 第5回：講義資料を検索する
-
-演習・宿題の手順は [lectures/05/problem.md](lectures/05/problem.md)、結果の記入先は [lectures/05/answer.md](lectures/05/answer.md) です。
-
-第1〜3回の本講義214ページを埋め込んだ検索DB `data/rag_data/index.sqlite3` を同梱しています。`GEMINI_API_KEY` を設定し、リポジトリ直下で依存関係をそろえたら、検索や回答を試せます。検索時の質問の埋め込みと回答生成にはAPIを使います。
-
-```bash
-uv sync --frozen
-uv run python -m app.retrieval "LoRA QLoRA 違い"
-uv run python -m app.agent --trace "LoRAとQLoRAの違いは？"
-uv run python -m app.agent --graph --trace "LoRAとQLoRAの違いは？"
-```
-
-教材本文や埋め込み設定を変更した場合は、実験用のDBを作ります。`AIE_RAG_DB` を設定したターミナルでは、作成と検索の両方がそのパスを使います。
-
-```bash
-export AIE_RAG_DB="$PWD/.cache/rag/custom.sqlite3"
-uv run python -m scripts.build_rag_index
-```
-
-同じ実験用DBを再作成する場合は、作成コマンドに `--rebuild` を付けます。同梱DBに戻すときは `unset AIE_RAG_DB` を実行します。Treeモード（`--tree`）と全文投入（`--full-context`）には検索DBは不要です。
 
 ## 構成
 

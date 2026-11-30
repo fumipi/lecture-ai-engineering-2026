@@ -26,3 +26,24 @@ AIE_RAG_NEIGHBORS=1 uv run python -m app.lec05.agent --trace "LoRAとQLoRAの違
 [第3回版](../lec03/agent.py) と、この版の `INSTRUCTIONS`・`agent.tool_plain(...)` を比較してください。
 
 [第5回解答・実測比較](../../lectures/05/answer.md)
+
+## 検索DBと実験用DBの作成
+
+第1〜3回の本講義214ページを埋め込んだ検索DB `data/rag_data/index.sqlite3` を同梱しています。
+`uv sync --frozen` で依存関係をそろえ、`GEMINI_API_KEY` を設定すると使えます。
+検索時の質問の埋め込みと回答生成にはAPIを使います。
+
+教材本文や埋め込み設定を変更した場合は、リポジトリ直下で実験用のDBを作ります。
+`AIE_RAG_DB` を設定したターミナルでは、作成と検索の両方がそのパスを使います。
+
+```bash
+export AIE_RAG_DB="$PWD/.cache/rag/custom.sqlite3"
+uv run python -m scripts.build_rag_index
+uv run python -m app.lec05.retrieval "LoRA QLoRA 違い"
+```
+
+同じ実験用DBを再作成する場合は、作成コマンドに `--rebuild` を付けます。
+同梱DBに戻すときは `unset AIE_RAG_DB` を実行します。
+Treeモード（`--tree`）と全文投入（`--full-context`）には検索DBは不要です。
+
+[演習・宿題の手順](../../lectures/05/problem.md)
