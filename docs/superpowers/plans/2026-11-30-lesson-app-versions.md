@@ -33,4 +33,7 @@
 - [x] 回別READMEと成長一覧、比較コマンドを追加する。
 - [x] uv run --frozen pytest -q を実行。Expected: 既存・新規テストがすべて成功。
 - [x] READMEのリンク、git diff --check、従来ファイルの保持を確認。Expected: 問題なし。
-- [ ] 変更をコミットし、独立レビュー後に自分のmain向けPRを作る。
+- [x] 変更をコミットし、独立レビューを行う。
+
+提出先：fumipi/lecture-ai-engineering-2026 の main。
+検証結果：55テスト成功、58個のドキュメント内リンク確認、第4回版のAPI不要CLI採点10件完了。独立レビューで修正指摘なし。
