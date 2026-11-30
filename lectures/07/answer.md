@@ -1,5 +1,12 @@
 # 第7回 解答
 
+## 現在の進捗（2026-11-30）
+
+公式コミット `5600938` の第7回教材・Simple Chat・開発環境を取り込みました。
+画面の `npm ci` / `npm run build`、Terraform 1.17.2 の `fmt -check` / `init -backend=false -lockfile=readonly` / `validate`、既存の API 不要テスト55件は成功しました。
+
+**AWSへの配置・ログイン後の動作確認・変更前後の実測は未実施です。** 以下の実測欄は、実際に確認してから記入します。現時点では AWS リソースを作成していません。
+
 ## 演習
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
