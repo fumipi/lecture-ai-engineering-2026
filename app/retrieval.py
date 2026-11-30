@@ -138,6 +138,33 @@ def search(query: str) -> list[dict]:
         return [dict(row) for row in rows]
 
 
+def expand_neighbors(hits: list[dict], pages: list[dict]) -> list[dict]:
+    """検索順位を保ち、同じ資料の前後1ページを重複なしで末尾に追加する。
+
+    前後は配列の位置ではなくPDFページ番号で判定する。追加ページの距離は
+    計測していないため付けず、元の検索ヒットの距離と引用情報はそのまま残す。
+    """
+    by_location = {(page["document_id"], page["page"]): page for page in pages}
+    results, seen = [], set()
+    for hit in hits:
+        if hit["page_id"] not in seen:
+            results.append(dict(hit))
+            seen.add(hit["page_id"])
+    for hit in hits:
+        for number in (hit["page"] - 1, hit["page"] + 1):
+            neighbor = by_location.get((hit["document_id"], number))
+            if neighbor is not None and neighbor["page_id"] not in seen:
+                results.append(dict(neighbor))
+                seen.add(neighbor["page_id"])
+    return results
+
+
+def search_with_neighbors(query: str) -> list[dict]:
+    """通常の検索上位RAG_TOP_K件と、その前後1ページの本文・引用情報を返す。"""
+    hits = search(query)
+    return expand_neighbors(hits, load_pages(RAG_SOURCE)) if hits else []
+
+
 def search_graph(query: str) -> dict:
     """ベクトル検索を入口に、前後ページと共通用語で候補を広げる。"""
     pages = {page["page_id"]: page for page in load_pages(RAG_SOURCE)}
@@ -201,8 +228,10 @@ def run_full_context(agent, question: str, model, instructions: str, prompt_temp
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="エージェントを使わず、講義資料の検索だけを実行する")
     parser.add_argument("query", help="調べたい内容")
+    parser.add_argument("--neighbors", action="store_true", help="同じ資料の前後1ページも取得する")
     args = parser.parse_args()
-    for i, result in enumerate(search(args.query), 1):
+    retrieve = search_with_neighbors if args.neighbors else search
+    for i, result in enumerate(retrieve(args.query), 1):
         print(f"\n{'=' * 60}\n検索結果 {i}\n{'=' * 60}")
         print(f"講義: {result['document_title']}")
         print(f"章: {result['section']}")
