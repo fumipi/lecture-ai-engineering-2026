@@ -7,7 +7,8 @@ app/mcp_servers.json の glossary サーバーを実際に起動し（stdio）�
 import json
 
 import pytest
-from pydantic_ai.messages import ToolCallPart, ToolReturnPart
+from pydantic_ai.messages import ModelResponse, RetryPromptPart, TextPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.models.test import TestModel
 
 from app.mcp_agent import (
@@ -89,3 +90,41 @@ def test_config_mistakes_are_reported_in_words(tmp_path, text, expected):
     path.write_text(text, encoding="utf-8")
     with pytest.raises(ConfigError, match=expected):
         read_config(path)
+
+
+def test_homework_tools_are_discovered_without_client_changes(tmp_path):
+    model = TestModel(call_tools=[])
+    build_mcp_agent(_glossary_only_config(tmp_path)).run_sync("ツール一覧", model=model)
+    offered = {tool.name for tool in model.last_model_request_parameters.function_tools}
+    assert {"glossary_make_quiz", "glossary_get_lecture_summary"} <= offered
+
+
+@pytest.mark.parametrize("lecture", [2, 0, -1, 5, 99])
+def test_quiz_result_and_out_of_range_message_reach_model(tmp_path, lecture):
+    """LLMだけを置き換え、実サーバーを通った結果を次のモデル入力で確認する。"""
+    received = []
+
+    def respond(messages, info):
+        returns = [part for message in messages for part in message.parts
+                   if isinstance(part, ToolReturnPart)]
+        if not returns:
+            return ModelResponse(parts=[ToolCallPart("glossary_make_quiz", {"lecture": lecture})])
+        received.extend(returns)
+        return ModelResponse(parts=[TextPart("ツールの結果を受け取りました。")])
+
+    result = build_mcp_agent(_glossary_only_config(tmp_path)).run_sync(
+        f"第{lecture}回のクイズを作って", model=FunctionModel(respond),
+    )
+    assert len(received) == 1
+    assert received[0].tool_name == "glossary_make_quiz"
+    content = received[0].content
+    assert not _parts(result, RetryPromptPart)  # 範囲外も通常の戻り値で伝える
+    if lecture == 2:
+        from app.tools import load_glossary
+        quiz = json.loads(content)
+        candidates = [entry for entry in load_glossary() if entry["lecture"] == 2]
+        assert any(quiz == {"question": f"「{entry['term']}」の意味は？", "answer": entry["definition"]}
+                   for entry in candidates)
+    else:
+        assert f"第{lecture}回の用語は用語集にありません" in content
+        assert "用語がある回: 1, 2, 3, 4, 6" in content
