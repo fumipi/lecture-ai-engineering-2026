@@ -1,0 +1,55 @@
+{
+  "time_utc": "2026-11-30T13:13:17.357936+00:00",
+  "destroy_command": "terraform apply -no-color destroy.tfplan (saved destroy plan)",
+  "destroy_summary": "Apply complete! Resources: 0 added, 0 changed, 36 destroyed.",
+  "terraform_state_list": "empty",
+  "state_bucket_deletion": "バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。",
+  "checks": [
+    {
+      "service": "S3 website",
+      "absent": true,
+      "expected_error": "404",
+      "exit_code": 254
+    },
+    {
+      "service": "CloudFront",
+      "absent": true,
+      "expected_error": "NoSuchDistribution",
+      "exit_code": 254
+    },
+    {
+      "service": "Lambda",
+      "absent": true,
+      "expected_error": "ResourceNotFoundException",
+      "exit_code": 254
+    },
+    {
+      "service": "API Gateway",
+      "absent": true,
+      "expected_error": "NotFoundException",
+      "exit_code": 254
+    },
+    {
+      "service": "Cognito",
+      "absent": true,
+      "expected_error": "ResourceNotFoundException",
+      "exit_code": 254
+    },
+    {
+      "service": "IAM role",
+      "absent": true,
+      "expected_error": "NoSuchEntity",
+      "exit_code": 254
+    },
+    {
+      "service": "CloudWatch Logs",
+      "absent": true
+    },
+    {
+      "service": "S3 state",
+      "absent": true,
+      "expected_error": "404",
+      "exit_code": 254
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "restored",
+  "time_utc": "2026-11-30T13:03:58.094361+00:00",
+  "question": "桃太郎の物語を、結末まで含めて日本語で300字程度にまとめてください。",
+  "lambda_function_error": null,
+  "status_code": 200,
+  "body": {
+    "success": true,
+    "response": "桃太郎は、ある日、巨大な桃が川に流れてきたのを見つけました。桃を食べたいと思った桃太郎は、その桃を食べました。すると、桃太郎の体が強くなりました。桃太郎は、旅に出ることにしました。\n\n桃太郎は、悪い鬼が山に住んでいることを聞きました。桃太郎は、鬼退治に出発しました。桃太郎は、犬、猿、雉を仲間に加えました。彼らは、鬼ヶ島に向かい、鬼たちと戦いました。桃太郎たちは、悪い鬼たちを倒し、宝物を取り戻しました。\n\n桃太郎は、仲間たちと家に帰り、父母に宝物を見せました。桃太郎は、日本を平和に守る英雄として、人々に称賛されました。そして、桃太郎は、平和な生活を送り、長生きしました。",
+    "conversationHistory": [
+      {
+        "role": "user",
+        "content": "桃太郎の物語を、結末まで含めて日本語で300字程度にまとめてください。"
+      },
+      {
+        "role": "assistant",
+        "content": "桃太郎は、ある日、巨大な桃が川に流れてきたのを見つけました。桃を食べたいと思った桃太郎は、その桃を食べました。すると、桃太郎の体が強くなりました。桃太郎は、旅に出ることにしました。\n\n桃太郎は、悪い鬼が山に住んでいることを聞きました。桃太郎は、鬼退治に出発しました。桃太郎は、犬、猿、雉を仲間に加えました。彼らは、鬼ヶ島に向かい、鬼たちと戦いました。桃太郎たちは、悪い鬼たちを倒し、宝物を取り戻しました。\n\n桃太郎は、仲間たちと家に帰り、父母に宝物を見せました。桃太郎は、日本を平和に守る英雄として、人々に称賛されました。そして、桃太郎は、平和な生活を送り、長生きしました。"
+      }
+    ]
+  },
+  "logs": "START RequestId: 2c83b736-a986-4364-9c75-e0d4e3603405 Version: $LATEST\nInitialized Bedrock client in region: us-east-1\nProcessing message: 桃太郎の物語を、結末まで含めて日本語で300字程度にまとめてください。\nUsing model: us.amazon.nova-lite-v1:0\nCalling Bedrock invoke_model API with payload: {\"messages\": [{\"role\": \"user\", \"content\": [{\"text\": \"桃太郎の物語を、結末まで含めて日本語で300字程度にまとめてください。\"}]}], \"inferenceConfig\": {\"maxTokens\": 512, \"stopSequences\": [], \"temperature\": 0.7, \"topP\": 0.9}}\nBedrock response: {\"output\": {\"message\": {\"content\": [{\"text\": \"桃太郎は、ある日、巨大な桃が川に流れてきたのを見つけました。桃を食べたいと思った桃太郎は、その桃を食べました。すると、桃太郎の体が強くなりました。桃太郎は、旅に出ることにしました。\\n\\n桃太郎は、悪い鬼が山に住んでいることを聞きました。桃太郎は、鬼退治に出発しました。桃太郎は、犬、猿、雉を仲間に加えました。彼らは、鬼ヶ島に向かい、鬼たちと戦いました。桃太郎たちは、悪い鬼たちを倒し、宝物を取り戻しました。\\n\\n桃太郎は、仲間たちと家に帰り、父母に宝物を見せました。桃太郎は、日本を平和に守る英雄として、人々に称賛されました。そして、桃太郎は、平和な生活を送り、長生きしました。\"}], \"role\": \"assistant\"}}, \"stopReason\": \"end_turn\", \"usage\": {\"inputTokens\": 23, \"outputTokens\": 200, \"totalTokens\": 223, \"cacheReadInputTokenCount\": 0, \"cacheWriteInputTokenCount\": 0}}\nEND RequestId: 2c83b736-a986-4364-9c75-e0d4e3603405\nREPORT RequestId: 2c83b736-a986-4364-9c75-e0d4e3603405\tDuration: 4051.08 ms\tBilled Duration: 4392 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\tInit Duration: 340.65 ms\t\n"
+}

@@ -1,0 +1,2 @@
+Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+cloudfront_distribution_id = EFNP3RTLJCXBQ

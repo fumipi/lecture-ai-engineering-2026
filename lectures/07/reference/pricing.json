@@ -1,0 +1,30 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+  "publication_date": "2026-11-29T01:48:22Z",
+  "version": "20261129014822",
+  "model": "Amazon Nova Lite",
+  "region": "us-east-1",
+  "currency": "USD",
+  "per_1000_input_tokens": 6e-05,
+  "per_1000_output_tokens": 0.00024,
+  "monthly_requests_assumption": 20000,
+  "observed_input_tokens": 105,
+  "observed_output_tokens": 67,
+  "estimated_monthly_inference_usd": 0.4476,
+  "excludes": [
+    "Lambda",
+    "API Gateway",
+    "CloudFront",
+    "S3",
+    "CloudWatch Logs",
+    "free tier",
+    "tax"
+  ],
+  "measurement": "CloudWatch: 2026-11-30T12:58:00.489000+00:00; browser question, including preceding conversation history",
+  "long_answer_scenario": {
+    "input_tokens": 23,
+    "output_tokens": 270,
+    "monthly_inference_usd": 1.3236,
+    "source": "baseline.json"
+  }
+}

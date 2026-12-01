@@ -161,7 +161,7 @@ AIE_MODEL=gemini-3.5-flash uv run python -m app.ask "LoRAとは何ですか？"
 
 ここからは、私たちが `fumipi/lecture-ai-engineering-2026` で追加・整理した学習用の案内です。
 以下のリンクはこのfork内のコード・課題・解答へ進みます。
-上段の公式READMEには第7回が含まれますが、このforkのレッスン別アプリは現在第1〜6回までです。READMEの更新と、公式アプリ・環境の全更新の取り込みは別です。
+第7回の公式教材・アプリ・開発環境も取り込みました。`app/lec07/` から `simplechat/` へ進めます。AWSへの配置・演習の実施状況は第7回の解答に記録します。
 
 ### レッスンごとの完成版を見比べる
 
@@ -177,6 +177,7 @@ AIE_MODEL=gemini-3.5-flash uv run python -m app.ask "LoRAとは何ですか？"
 | 第4回 | 回答品質の評価 | [第4回のアプリ](app/lec04/README.md) | [課題](lectures/04/problem.md) | [解答](lectures/04/answer.md) |
 | 第5回 | 講義資料の検索・RAG | [第5回のアプリ](app/lec05/README.md) | [課題](lectures/05/problem.md) | [解答](lectures/05/answer.md) |
 | 第6回 | MCP・外部ツールへの接続 | [第6回のアプリ](app/lec06/README.md) | [課題](lectures/06/problem.md) | [解答](lectures/06/answer.md) |
+| 第7回 | クラウドへの配置・運用 | [第7回の案内](app/lec07/README.md) | [課題](lectures/07/problem.md) | [解答](lectures/07/answer.md) |
 
 ### 私たちが加えたもの
 
