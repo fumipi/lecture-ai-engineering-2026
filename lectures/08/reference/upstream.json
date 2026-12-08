@@ -1,0 +1,49 @@
+{
+  "retrieved_date": "2026-12-08",
+  "repository": "https://github.com/matsuolab/lecture-ai-engineering-2026",
+  "ref": "lec08-start",
+  "commit": "99750187aece75d2a3625a4eec77b657db54a0bd",
+  "method": "GitHub connector fetch_file at pinned commit",
+  "files": [
+    {
+      "path": "app/gate.py",
+      "git_blob_sha": "e4c59da13ff540b52ea4687624235dfcccb38f36",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/app/gate.py"
+    },
+    {
+      "path": "tests/test_gate.py",
+      "git_blob_sha": "62b6f1f7326f80be3f9c51fe855ba6b5ef12ab05",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/tests/test_gate.py"
+    },
+    {
+      "path": "lectures/08/gate.yml",
+      "git_blob_sha": "77a43b988c3d70d9d6618b79a0bd09c220e2234a",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/lectures/08/gate.yml"
+    },
+    {
+      "path": "lectures/08/problem.md",
+      "git_blob_sha": "d5c370df9d17c140e7cfa384769b47d50751f720",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/lectures/08/problem.md"
+    },
+    {
+      "path": "lectures/08/answer.md",
+      "git_blob_sha": "c332f82d211b5e05a94a2574d54398e70095f0b8",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/lectures/08/answer.md"
+    },
+    {
+      "path": "data/eval/lec08_gate.json",
+      "git_blob_sha": "4c4fb791113e6eb0a755d2caa3cfcb0110510c6a",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/data/eval/lec08_gate.json"
+    },
+    {
+      "path": "data/eval/lec08_baseline.json",
+      "git_blob_sha": "8ba545a5a10d237e3cee02288d1895368bebcd3f",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/data/eval/lec08_baseline.json"
+    },
+    {
+      "path": "data/eval/lec08_regression.jsonl",
+      "git_blob_sha": "643015709621299a133782295154123029d64d84",
+      "url": "https://github.com/matsuolab/lecture-ai-engineering-2026/blob/99750187aece75d2a3625a4eec77b657db54a0bd/data/eval/lec08_regression.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "snapshot_date": "2026-12-08",
+  "description": "第8回宿題完了時のアプリコード。import・ルートパス・CLI案内・MLflow experimentのみ保存版向けに調整。",
+  "shared": [
+    "data/",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "files": [
+    {
+      "source": "app/gate.py",
+      "snapshot": "app/lec08/gate.py",
+      "source_sha256": "b86a9f6edc84b5223950a0a341e4b3e421e6a15e9c80badff9c83b9b1a11cb14",
+      "snapshot_sha256": "c58960df15cfb2aefdb48e6c356c481d9a893a0a61b47f423c5e63c46e1b581c"
+    },
+    {
+      "source": "app/agent.py",
+      "snapshot": "app/lec08/agent.py",
+      "source_sha256": "78564ca0e33b31e5d219aadd964aaf1568da6bb8ebe3dfccb3fb55c10799e55c",
+      "snapshot_sha256": "fb49721a2daf167ddbe4e8a3784a07268460ea121134f965ab22fd621a8f61a9"
+    },
+    {
+      "source": "app/tools.py",
+      "snapshot": "app/lec08/tools.py",
+      "source_sha256": "a6e829b7244f328cd1450a2783a1322f157b1c97a1ab46ad6888e9f9289668d7",
+      "snapshot_sha256": "be55e02223dc50535c8423a5b41cf7d350a5c5d0971ee9a45d14600aa80ddfca"
+    },
+    {
+      "source": "app/retrieval.py",
+      "snapshot": "app/lec08/retrieval.py",
+      "source_sha256": "77901d1f0b888e02145751f7fd9e258042c67f25677a72255977787cb94ebc8e",
+      "snapshot_sha256": "b5c1c0f7b84e901bd7bfe7b28d027060dafad4939faee03074b39b74c0312bc0"
+    },
+    {
+      "source": "app/config.py",
+      "snapshot": "app/lec08/config.py",
+      "source_sha256": "722e518a877c0a4cdf85be797d350a9bc3097ffae58a9de9123a64af135fff4f",
+      "snapshot_sha256": "9e7f8393de2865cec91175d7c1cf0b14b249d97d90ab5fcc0615f762da0d4f96"
+    },
+    {
+      "source": "app/mcp_server.py",
+      "snapshot": "app/lec08/mcp_server.py",
+      "source_sha256": "7454f0b7a32da6ab52ba92653cdcc344f265818f9fe2948c40632511fe1ac978",
+      "snapshot_sha256": "76964da2bc62548e0a653f8247157725a8253409a3d1de5bf682990755b82972"
+    },
+    {
+      "source": "app/mcp_servers.json",
+      "snapshot": "app/lec08/mcp_servers.json",
+      "source_sha256": "8fd0acffc6fbb5b48471d7960850615b357b361f99603dbf72db5d231fb6344e",
+      "snapshot_sha256": "0c1c5b0f2f44c6b6b47964982d88143f53dc5919e582997413eab3f817d22173"
+    }
+  ]
+}
