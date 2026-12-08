@@ -166,7 +166,7 @@ AIE_MODEL=gemini-3.5-flash uv run python -m app.ask "LoRAとは何ですか？"
 ### レッスンごとの完成版を見比べる
 
 **[アプリの成長一覧と読み方（app/README.md）](app/README.md)** から始めてください。
-`app/lec01/`〜`app/lec06/` に、その回の機能を分けて読める学習用完成版を並べています。
+`app/lec01/`〜`app/lec06/` と `app/lec08/` に、その回の機能を分けて読める学習用完成版を並べています。
 各回のREADMEに、増えた機能・読む順番・起動コマンドをまとめました。
 
 | 回 | 学ぶこと | コードと実行方法 | 演習・宿題 | 解答・結果 |
@@ -178,6 +178,7 @@ AIE_MODEL=gemini-3.5-flash uv run python -m app.ask "LoRAとは何ですか？"
 | 第5回 | 講義資料の検索・RAG | [第5回のアプリ](app/lec05/README.md) | [課題](lectures/05/problem.md) | [解答](lectures/05/answer.md) |
 | 第6回 | MCP・外部ツールへの接続 | [第6回のアプリ](app/lec06/README.md) | [課題](lectures/06/problem.md) | [解答](lectures/06/answer.md) |
 | 第7回 | クラウドへの配置・運用 | [第7回の案内](app/lec07/README.md) | [課題](lectures/07/problem.md) | [解答](lectures/07/answer.md) |
+| 第8回 | 品質ゲート・変更の記録 | [第8回の案内](app/lec08/README.md) | [課題](lectures/08/problem.md) | [解答](lectures/08/answer.md) |
 
 ### 私たちが加えたもの
 

@@ -18,3 +18,9 @@ learning_log/
 
 # 回別学習用アプリの評価結果
 .cache/lesson_versions/
+
+# 第8回: MLflow の実測記録
+.cache/mlflow/
+mlflow.db
+mlruns/
+mlartifacts/

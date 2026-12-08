@@ -1,0 +1,55 @@
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Installed 77 packages in 8.56s
+Downloading pillow (6.8MiB)
+Downloading databricks-sdk (1.3MiB)
+Downloading pandas (11.5MiB)
+Downloading aiohttp (1.8MiB)
+Downloading numpy (15.0MiB)
+Downloading sqlalchemy (4.5MiB)
+Downloading pyarrow (52.5MiB)
+Downloading scipy (33.7MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading mlflow (12.0MiB)
+Downloading mlflow-skinny (4.2MiB)
+Downloading scikit-learn (8.7MiB)
+Downloading mlflow-tracing (2.0MiB)
+Downloading fonttools (6.4MiB)
+Downloading matplotlib (9.4MiB)
+ Downloaded kiwisolver
+ Downloaded databricks-sdk
+ Downloaded aiohttp
+ Downloaded mlflow-tracing
+ Downloaded sqlalchemy
+ Downloaded mlflow-skinny
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded scikit-learn
+ Downloaded matplotlib
+ Downloaded mlflow
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded pyarrow
+Installed 89 packages in 39.57s
+2026/12/08 12:50:44 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/08 12:50:45 INFO mlflow.store.db.utils: Updating database tables
+2026/12/08 12:52:07 INFO mlflow.tracing.export.async_export_queue: Flushing the async trace logging queue before program exit. This may take a while...
+[条件] モデル gemini-3.5-flash-lite ／ 指示 542b6dd67285 ／ 評価セット data/eval/lec08_regression.jsonl v1 ／ コミット b1e7188
+[段階0] テストを実行します（LLM を呼びません）
+  62 passed in 22.62s
+  ベースラインから変わったもの: 指示、行動（ツール）（答えが変わりうるので、段階1で測る必要があります）
+[段階1] 退行ケース 3 件で回答を作り、ルールで判定します（LLM を呼びます）
+  lec01-5steps   出典 ✓  検索 ✓  検索エラーなし ✓  根拠の回 ✓  出典のページ ✓  → 合格（モデル応答 2 回・24.2 秒）
+  lec02-lora     出典 ✓  検索 ✓  検索エラーなし ✓  根拠の回 ✓  出典のページ ✓  → 合格（モデル応答 2 回・17.7 秒）
+  lec03-loop     出典 ✓  検索 ✓  検索エラーなし ✓  根拠の回 ✓  出典のページ ✓  → 合格（モデル応答 2 回・8.8 秒）
+[集計]
+  退行ケースの合格率: 1.00（ベースライン 1.00 ± 0.00）
+  出典付与率: 1.00（ベースライン 1.00 ± 0.00）
+  検索エラーの割合: 0.00（ベースライン 0.00）
+  1回の質問のモデル応答: 2.00（ベースライン 2.33）
+  1回の質問の時間: 平均 16.9 秒・中央値 17.7 秒・最大 24.2 秒（ベースライン 平均 2.6 秒）
+[判定] 合格：退行ケースはすべて合格しました
+[run] MLflow に記録しました（experiment: lec08-gate ／ run: ルールを追加）
+  画面で見るには、別のターミナルで次を実行します:
+  uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000

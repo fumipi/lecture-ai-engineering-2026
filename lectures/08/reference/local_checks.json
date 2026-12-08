@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "answer": "固定します（第2回・PDF p.52）",
+      "retrieved": [
+        [
+          2,
+          52
+        ]
+      ],
+      "checks": {
+        "citation": true,
+        "searched": true,
+        "no_search_error": true,
+        "expected_lecture": true,
+        "cited_pages_retrieved": true
+      }
+    },
+    {
+      "answer": "固定します（第2回・PDF p.99）",
+      "retrieved": [
+        [
+          2,
+          52
+        ]
+      ],
+      "checks": {
+        "citation": true,
+        "searched": true,
+        "no_search_error": true,
+        "expected_lecture": true,
+        "cited_pages_retrieved": false
+      }
+    }
+  ],
+  "local_stage0": "[条件] モデル gemini-3.5-flash-lite ／ 指示 542b6dd67285 ／ 評価セット data/eval/lec08_regression.jsonl v1 ／ コミット 2deafac（未コミットの変更あり）\n[段階0] テストを実行します（LLM を呼びません）\n  79 passed, 1 warning in 7.31s\n  ベースラインから変わったもの: 指示、行動（ツール）（答えが変わりうるので、段階1で測る必要があります）\n[判定] 段階0は合格です（段階1は走らせていません）\n",
+  "tdd": {
+    "before_implementation": "17 failed (missing rule; unretrieved page incorrectly passed)",
+    "after_implementation": "24 passed (7 upstream tests + 17 homework tests)"
+  },
+  "source_sha256": {
+    "app/gate.py": "b86a9f6edc84b5223950a0a341e4b3e421e6a15e9c80badff9c83b9b1a11cb14",
+    "app/agent.py": "78564ca0e33b31e5d219aadd964aaf1568da6bb8ebe3dfccb3fb55c10799e55c",
+    "app/config.py": "722e518a877c0a4cdf85be797d350a9bc3097ffae58a9de9123a64af135fff4f",
+    "app/tools.py": "a6e829b7244f328cd1450a2783a1322f157b1c97a1ab46ad6888e9f9289668d7",
+    "app/retrieval.py": "77901d1f0b888e02145751f7fd9e258042c67f25677a72255977787cb94ebc8e",
+    "data/rag_data/index.sqlite3": "600d7a3633d84c21b6b26d511f9cd701d7dbee32bfe8eab0fd6fee3affb0f69e",
+    "data/eval/lec08_regression.jsonl": "c30b872a05e2308bda85b13b6b0485428d5391e50c0d644bc1fe636cece3c7c6"
+  }
+}
