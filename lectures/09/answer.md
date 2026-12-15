@@ -59,5 +59,5 @@ Q10：2件のツール呼び出しに更新済み教材・再取り込み・古�
 基礎。評価には普段のWeb版Quriを使った。これはopen-quriではない。
 
 ## 難しかったこと
-open-quriの実装も試したが、配布されたNo.9のindex.sqliteはtext-embedding-3-largeの3072次元で作られており、Geminiのgemini-embedding-001は768次元のため、起動時の互換性チェックで拒否された。配布フォルダにはGemini用の別インデックスや再構築用の元テキスト・manifestを見つけられなかった。
-そのため、open-quriでの質問評価、トレースを使った分類、変更前後の比較は実施できていない。今回はWeb版Quriで確認した基礎の結果だけを記録した。
+講義の手順に沿い、Codespacesでopen-quriをGeminiに設定し、No.9の配布index.sqliteを配置して起動を試みた。アップロード前後のSHA-256は一致したが、配布索引はtext-embedding-3-large（3072次元）で作られており、Geminiのgemini-embedding-001（768次元）との互換性チェックで起動が止まった。
+配布フォルダ内にGemini用の別インデックスや再構築に必要な元テキスト・manifestを見つけられず、この情報だけでは同じ教材のGemini用索引を再構築できなかった。そのため、open-quriでの質問評価・トレース分類・変更前後の比較は未実施。今回はWeb版Quriで確認した基礎の結果のみを記録した。
